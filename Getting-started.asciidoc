@@ -61,7 +61,7 @@ Within a web.xml it looks like this:
 <!-- SelfDiagnose - Mapping -->	  	  
 <servlet-mapping>
 	<servlet-name>SelfDiagnoseServlet</servlet-name>
-	<url-pattern>/selfdiagnose/*</url-pattern>
+	<url-pattern>/selfdiagnose.html</url-pattern>
 </servlet-mapping> 
 		
 ----
@@ -112,4 +112,14 @@ SelfDiagnose.register(myTask);
 
 The following request to the SelfDiagnoseServlet will run the diagnostic tasks and return an HTML page showing the results.
 
-    http://{host}:{port}/{your context}/selfdiagnose
+    http://{host}:{port}/{your context}/selfdiagnose.html
+
+By default this will return the HTML report. To get a JSON or XML response you can use the 'format' query parameter:
+
+*JSON*
+    
+    http://{host}:{port}/{your context}/selfdiagnose.html?format=json
+
+*XML*
+
+    http://{host}:{port}/{your context}/selfdiagnose.html?format=xml
