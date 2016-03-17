@@ -5,10 +5,30 @@
 
 == File System
 
-[cols="3*"] 
+[cols="3*"]
 |===
 |CheckDirectoryAccessible
-|<checkdirectoryaccessible name="/home/user" read="true" write="false" />
+a|
+[source,xml]
+----
+<checkdirectoryaccessible
+  name="/home/user"
+  read="true"
+  write="false"
+/>
+----
 |Verifies access properties of a directory in a File System.
+
+|CheckFileContainsString
+a|
+[source,xml]
+----
+<checkfilecontainsstring 
+  name="environment.properties" 
+  string="smtp.xs4all.nl" 
+/>
+----
+|Scans a file for at least one occurrence of a String. The file must be character-based and is found as a resource (on the classpath) or a simple file/url.
+
 
 |===
