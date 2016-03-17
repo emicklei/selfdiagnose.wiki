@@ -341,7 +341,7 @@ Checks the availability of an Endeca service by running a query. It reports the 
 />
 ----
 
-=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckWebSphereJMSListenerPort.html[CheckWebSphereJMSListenerPort]
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckWebsphereJMSListenerPort.html[CheckWebSphereJMSListenerPort]
 
 Verifies the operational status of a ListenerPort in WAS.
 
