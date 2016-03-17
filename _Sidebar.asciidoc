@@ -1,5 +1,5 @@
 * link:.[Introduction]
 * link:Getting-started[Getting started]
 * Tasks
-** link:Tasks-overview[Overview]
+** link:Tasks-overview[Available tasks]
 ** link:Creating-custom-tasks[Creating custom tasks]
