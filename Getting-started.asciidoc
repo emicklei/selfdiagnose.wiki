@@ -1,16 +1,14 @@
-= Contents
-
 . link:#requirements[Requirements]
 . link:#getting-binaries[Getting Binaries]
 . link:#registering-the-selfdiagnose-servlet[Registering the SelfDiagnose servlet]
 . link:#configuring-tasks[Configuring tasks]
 . link:#running-tasks-and-view-the-report[Running tasks and view the report]
 
-= Requirements
+== Requirements
 
 You need Java 6 or later.
 
-= Getting Binaries
+== Getting Binaries
 
 Binaries and dependency information for Maven, Ivy, Gradle and others can be found at https://bintray.com/emicklei/maven/selfdiagnose/view[bintray.org].
 
@@ -41,7 +39,7 @@ Example for Ivy:
 </dependency>
 ----
 
-= Registering the SelfDiagnose servlet
+== Registering the SelfDiagnose servlet
 
 Register the 'com.philemonworks.selfdiagnose.SelfDiagnoseServlet' Servlet
 
@@ -66,11 +64,11 @@ Within a web.xml it looks like this:
 		
 ----
   
-= Configuring tasks
+== Configuring tasks
 
 Registration of diagnostic task can be done directly in a configuration XML file or programmatically.
 
-== XML configuration
+=== XML configuration
 
 Create the file name selfdiagnose.xml and place it in a resources or source folder such that this resource can be found on the classpath.
 
@@ -87,7 +85,7 @@ Create the file name selfdiagnose.xml and place it in a resources or source fold
 </selfdiagnose>
 ----
 
-== Programatically adding tasks
+=== Programatically adding tasks
 
 The 'com.philemonworks.selfdiagnose.Check' and 'com.philemonworks.selfdiagnose.Report' classes contain many static helper methods to register check and report tasks. 
 
@@ -108,7 +106,7 @@ MyCustomCheckTask myTask = new MyCustomCheckTask();
 SelfDiagnose.register(myTask);
 ----
 
-= Running tasks and view the report
+== Running tasks and view the report
 
 The following request to the SelfDiagnoseServlet will run the diagnostic tasks and return an HTML page showing the results.
 
