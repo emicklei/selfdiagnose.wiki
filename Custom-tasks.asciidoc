@@ -1,0 +1,74 @@
+If none of the available tasks fits into your needs then you can define your own custom tasks and let them be created by SelfDiagnose or you can inject it into SelfDiagnose. 
+
+== Creating custom DiagnosticTask
+
+You can create a custom task by writing a class that extends 'com.philemonworks.selfdiagnose.DiagnosticTask':
+
+[source,java]
+----
+import com.philemonworks.selfdiagnose.DiagnosticTask;
+
+public MyTask extends DiagnosticTask {
+    
+    private String myAttribute;
+ 
+    public String getDescription() { 
+        return "purpose of this task";
+    }
+
+    public void initializeFromAttributes(Attributes attributes) {
+        super.initializeFromAttributes(attributes);
+	
+        // Map your custom attribute values to fields here
+        this.myAttribute = attributes.getValue("myAttribute");
+    }	
+
+    public void run(ExecutionContext ctx, DiagnosticTaskResult result) throws DiagnoseException {
+        // perform your check
+    }
+}
+----
+
+== Configuring task
+
+
+=== SelfDiagnose managed task creation
+
+You can then configure a custom task in the selfdiagnose.xml file by using the '<task>' element and providing the class name of the task. SelfDiagnose will create the instantiate the task object for you. This means the task needs to have a public constructor without arguments.
+
+[source,xml]
+----
+<task 
+    class="mypackage.MyTask" 
+    comment="my task comment"
+    myAttribute="some value"
+/>
+----
+ 
+=== Manual managed task creation
+
+If you want to create the task manually and inject it into SelfDiagnose then you can do that using the SelfDiagnose object:
+
+[source,java]
+----
+MyTask myTask = new MyTask();
+SelfDiagnose.register(myTask);
+----
+
+=== Spring managed task creation
+
+SelfDiagnose can inject custom tasks that are created within a Spring Context.
+
+You can reference to such a task by using the 'ref' attribute with the bean id as it's value:
+
+[source,xml]
+----
+<task comment="My Task" ref="myTask"/>
+----
+
+In Spring you can create this Task in any way you like, for instance with 'old school' Spring xml:
+
+[source,xml]
+----
+<bean id="myTask" class="mypackage.MyTask" />
+----
