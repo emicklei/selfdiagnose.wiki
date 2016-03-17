@@ -1,0 +1,4 @@
+A diagnostic task is meant to verify and or report on system state or external resources. 
+
+TODO: More information on what a task entails and it's default configuration properties.
+
