@@ -7,19 +7,21 @@
 
 [cols="3*"]
 |===
-|CheckDirectoryAccessible
+
+|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckDirectoryAccessible.html[CheckDirectoryAccessible]
 a|
 [source,xml]
 ----
-<checkdirectoryaccessible
-  name="/home/user"
-  read="true"
-  write="false"
+<checkdirectoryaccessible 
+  name="/home/user" 
+  read="true" 
+  write="false" 
 />
 ----
 |Verifies access properties of a directory in a File System.
 
-|CheckFileContainsString
+
+|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckFileContainsString.html[CheckFileContainsString]
 a|
 [source,xml]
 ----
@@ -28,7 +30,29 @@ a|
   string="smtp.xs4all.nl" 
 />
 ----
-|Scans a file for at least one occurrence of a String. The file must be character-based and is found as a resource (on the classpath) or a simple file/url.
+|Scans a file for at least one occurrence of a String.
 
+
+|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckPropertyValuesAreJavaTypes.html[CheckPropertyValuesAreJavaTypes]
+a|
+[source,xml]
+----
+<checkpropertyvaluesarejavatypes 
+  name="some.properties" 
+  filter=".*[.]class" 
+/>
+----
+|Verifies that each Java type name is loadable. The pattern parameter is used to filter only those keys for which the value represent a Java type.
+
+
+|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckResourceAccessible.html[CheckResourceAccessible]
+a|
+[source,xml]
+----
+<checkresourceaccessible 
+  name="application.properties" 
+/>
+----
+|Verifies the availability of a resource by name on the classpath.
 
 |===
