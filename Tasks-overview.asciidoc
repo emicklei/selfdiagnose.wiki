@@ -1,7 +1,10 @@
-
 . link:#file-system[File System]
 . link:#database[Database]
-
+. link:#message-queue[Message Queue]
+. link:#network[Network]
+. link:#miscellaneous[Miscellaneous]
+. link:#reporting[Reporting]
+. link:#third-party[Third Party]
 
 == File System
 
@@ -58,8 +61,8 @@ Checks whether the naming server has a JNDI binding for a given name.
 
 [source,xml]
 ----
-<checkjndibinding 
-  name="jdbc/mydb" 
+<checkjndibinding
+  name="jdbc/mydb"
 />
 ----
 
@@ -68,7 +71,7 @@ Verifies the availability and ability to create a connection to a DataSource.
 
 [source,xml]
 ----
-<checkdatasourceconnectable 
+<checkdatasourceconnectable
   name="jdbc/demo"
 />
 ----
@@ -80,8 +83,295 @@ If found then the number of records is reported.
 
 [source,xml]
 ----
-<checkdatabasetableexists 
-  name="BUZ.CUSTOMERS" 
-  datasource="BusinessDs" 
+<checkdatabasetableexists
+  name="BUZ.CUSTOMERS"
+  datasource="BusinessDs"
+/>
+----
+
+== Message Queue
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckJNDIBinding.html[CheckJNDIBinding]
+Check whether the naming server has a JNDI binding for a given name.
+
+Optional parameters are "class" , the JNDI server "url" and "factory".
+If you add a variable declaration then you can use CheckBeanProperty to access
+the properties of the Queue object.
+
+See also link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckWebSphereJMSListenerPort.html[CheckWebSphereJMSListenerPort]
+
+[source,xml]
+----
+<checkjndibinding
+  name="jms/Orders"
+/>
+----
+
+== Network
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckHttpRequestHeader.html[CheckHttpRequestHeader]
+
+Reads a header field from the current Http Servlet Request and matches it against a pattern if specified.
+
+[source,xml]
+----
+<checkhttprequestheader 
+  header="Content-Type" 
+  protocol="http" 
+  pattern="text*"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckURLReachable.html[CheckURLReachable]
+
+Verifies that an URL is reachable by connecting to it and inspecting the (http) response code.
+
+[source,xml]
+----
+<checkurlreachable 
+  url="http://www.google.com"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckValidURL.html[CheckValidURL]
+
+Verifies the syntax of a given URL.
+
+[source,xml]
+----
+<checkvalidurl 
+  url="http://www.nu.nl"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckXMLContent.html[CheckXMLContent]
+
+Verifies the presence of an element or attribute (by evaluating an XPath) and optionally test is against a given pattern.
+
+[source,xml]
+----
+<checkxmlcontent 
+  url="${variable with URL value}" 
+  xpath="/root/child" 
+  pattern="childvalue"
+/>
+----
+
+== Miscellaneous
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/maven/ReportMavenPOMProperties.html[ReportMavenPOMProperties]
+
+Reports information written by a Maven build.
+
+[source,xml]
+----
+<reportmavenpomproperties
+  name="/META-INF/maven/package/app/pom.properties"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckClassLoadable.html[CheckClassLoadable]
+
+Verifies that a given class is loadable.
+
+[source,xml]
+----
+<checkclassloadable 
+  name="org.xml.sax.Attributes"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckBeanProperty.html[CheckBeanProperty]
+
+Checks a property and matches its (String) value to a regular expression pattern. This task can only be used together with another task that provides the bean by inserting a variable into the execution context
+
+[source,xml]
+----
+<checkbeanproperty 
+  bean="${name of var}"
+  property="attribute name" 
+  pattern="regular expression"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckSystemProperty.html[CheckSystemProperty]
+
+Checks a global Java System property.
+
+[source,xml]
+----
+<checksystemproperty 
+  property="java.version"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckValueMatches.html[CheckValueMatches]
+
+lue is specified by an expression that refers to objects available in the execution context. The pattern attribute speficy the regular expression that is used to perform the match against the value. If a variable is specified then store the element into the execution context using the variable name.
+
+[source,xml]
+----
+<checkvaluematches 
+  value="${country_names[0]}" 
+  pattern="NL"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckResourceBundleKey.html[CheckResourceBundleKey]
+
+Verifies the existence of a given key for a given resource.
+
+[source,xml]
+----
+<checkresourcebundlekey 
+  name="some.properties" 
+  key="welcome"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckResourceProperty.html[CheckResourceProperty]
+
+Verifies the availability of a property in a resource.
+
+[source,xml]
+----
+<checkresourceproperty 
+  name="some.properties" 
+  property="help.url"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckMBeanProperty.html[CheckMBeanProperty]
+
+CheckMBeanProperty is a DiagnosticTask that checks a property and matches its (String) value to a regular expression pattern.
+
+[source,xml]
+----
+<checkmbeanproperty 
+  query="MyApp:name=myBean" 
+  operation="getVersion"
+/>
+----
+
+== Reporting
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/report/ReportMavenPOMProperties.html[ReportMavenPOMProperties]
+
+ReportMavenPOMProperties is a task that reports the Maven build properties which are included in the application if it is build using Maven.
+
+[source,xml]
+----
+<reportmavenpomproperties 
+  comment="Maven POM properties" 
+  name="/META-INF/maven/com.yours.appp/myapp/pom.properties" 
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/report/ReportJVMRuntimeMemory.html[ReportJVMRuntimeMemory]
+
+ReportJVMRuntimeMemory is a task that reports the current JVM memory consumption.
+
+[source,xml]
+----
+<reportjvmruntimememory 
+  comment="Java VM Memory" 
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/report/ReportProperties.html[ReportProperties]
+
+ReportProperties can dump the key value pairs of a Properties object. This object must be available in the execution context of the tasks. Use a context variable to put a Properties in that context. Here by the name "myProperties".
+
+[source,xml]
+----
+<reportproperties 
+  value="${myProperties}" 
+  comment="my.properties"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/report/ReportMap.html[ReportMap]
+
+ReportMap can dump the key value pairs of a Map object. This object must be available in the execution context of the tasks. Use a context variable to put a Properties in that context. Here by the name "myMap".
+
+[source,xml]
+----
+<reportmap 
+  value="${myMap}" 
+  comment="my.map"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/report/vendor/ReportJamonMonitors.html[ReportJamonMonitors]
+
+ReportJamonMonitors reports for each Monitor its main statistics values (hits,max,min,avg,last).
+
+[source,xml]
+----
+<reportjamonmonitors 
+  comment="Jamon monitors"
+/>
+----
+
+
+== Third Party
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckAtgComponentProperty.html[CheckAtgComponentProperty]
+
+Checks the availability of a component and its property. If a pattern is specified then perform the match and report the result.
+
+[source,xml]
+----
+<checkatgcomponentproperty 
+  component="/atg/dynamo/Configuration" 
+  property="siteHttpServerName" 
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckEndecaService.html[CheckEndecaService]
+
+Checks the availability of an Endeca service by running a query. It reports the results of this query by count and execution time.
+
+[source,xml]
+----
+<checkendecaservice 
+  host="10.10.10.1" 
+  port="8000" 
+  query="N=0" 
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckWebSphereJMSListenerPort.html[CheckWebSphereJMSListenerPort]
+
+Verifies the operational status of a ListenerPort in WAS.
+
+[source,xml]
+----
+<checkwebspherejmslistenerport 
+  name="sli_caseStatusService-ontvangenBLIBerichtLp" 
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckSpringBeanProperty.html[CheckSpringBeanProperty]
+
+Checks the value of a property from an object that is available in the Spring ApplicationContext.
+
+[source,xml]
+----
+<checkspringbeanproperty 
+  id="myBean" 
+  property="myFieldOrOperation" 
+  pattern="*.*"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/vendor/CheckSpringDatasourceConnectable.html[CheckSpringDatasourceConnectable]
+
+Access a Datasource from the application context and uses that to check that a connection can be created (and closed)
+
+[source,xml]
+----
+<checkspringdatasourceconnectable 
+  name="myDatasource" 
 />
 ----
