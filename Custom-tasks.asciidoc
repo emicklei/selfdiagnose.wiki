@@ -55,6 +55,8 @@ MyTask myTask = new MyTask();
 SelfDiagnose.register(myTask);
 ----
 
+The 'initializeFromAttributes' will not be executed in this case so you must make sure that the initialisation is done before you register the task with SelfDiagnose.
+
 === Spring managed task creation
 
 SelfDiagnose can inject custom tasks that are created within a Spring Context.
@@ -72,3 +74,5 @@ In Spring you can create this Task in any way you like, for instance with 'old s
 ----
 <bean id="myTask" class="mypackage.MyTask" />
 ----
+
+The 'initializeFromAttributes' will not be executed in this case so you must make sure that the initialisation is done before you register the task with SelfDiagnose.
