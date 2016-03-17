@@ -1,5 +1,5 @@
 * link:.[Introduction]
 * link:Getting-started[Getting started]
-* Tasks
+* link:Diagnostic-Tasks[Diagnostic Tasks]
 ** link:Tasks-overview[Available tasks]
 ** link:Creating-custom-tasks[Creating custom tasks]
