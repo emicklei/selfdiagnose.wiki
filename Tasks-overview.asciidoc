@@ -1,58 +1,87 @@
-= Contents
 
+. link:#file-system[File System]
+. link:#database[Database]
 
-= Tasks
 
 == File System
 
-[cols="3*"]
-|===
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckDirectoryAccessible.html[CheckDirectoryAccessible]
 
-|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckDirectoryAccessible.html[CheckDirectoryAccessible]
-a|
+Verifies access properties of a directory in a File System.
+
 [source,xml]
 ----
-<checkdirectoryaccessible 
-  name="/home/user" 
-  read="true" 
-  write="false" 
+<checkdirectoryaccessible
+  name="/home/user"
+  read="true"
+  write="false"
 />
 ----
-|Verifies access properties of a directory in a File System.
 
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckFileContainsString.html[CheckFileContainsString]
+Scans a file for at least one occurrence of a String.
 
-|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckFileContainsString.html[CheckFileContainsString]
-a|
 [source,xml]
 ----
-<checkfilecontainsstring 
-  name="environment.properties" 
-  string="smtp.xs4all.nl" 
+<checkfilecontainsstring
+  name="environment.properties"
+  string="smtp.xs4all.nl"
 />
 ----
-|Scans a file for at least one occurrence of a String.
 
 
-|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckPropertyValuesAreJavaTypes.html[CheckPropertyValuesAreJavaTypes]
-a|
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckPropertyValuesAreJavaTypes.html[CheckPropertyValuesAreJavaTypes]
+Verifies that each Java type name is loadable. The pattern parameter is used to filter only those keys for which the value represent a Java type.
+
 [source,xml]
 ----
-<checkpropertyvaluesarejavatypes 
-  name="some.properties" 
-  filter=".*[.]class" 
+<checkpropertyvaluesarejavatypes
+  name="some.properties"
+  filter=".*[.]class"
 />
 ----
-|Verifies that each Java type name is loadable. The pattern parameter is used to filter only those keys for which the value represent a Java type.
 
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckResourceAccessible.html[CheckResourceAccessible]
+Verifies the availability of a resource by name on the classpath.
 
-|http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckResourceAccessible.html[CheckResourceAccessible]
-a|
 [source,xml]
 ----
-<checkresourceaccessible 
-  name="application.properties" 
+<checkresourceaccessible
+  name="application.properties"
 />
 ----
-|Verifies the availability of a resource by name on the classpath.
 
-|===
+== Database
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckJNDIBinding.html[CheckJNDIBinding]
+Checks whether the naming server has a JNDI binding for a given name.
+
+[source,xml]
+----
+<checkjndibinding 
+  name="jdbc/mydb" 
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckDataSourceConnectable.html[CheckDataSourceConnectable]
+Verifies the availability and ability to create a connection to a DataSource.
+
+[source,xml]
+----
+<checkdatasourceconnectable 
+  name="jdbc/demo"
+/>
+----
+
+=== link:http://emicklei.github.io/selfdiagnose/javadoc/com/philemonworks/selfdiagnose/check/CheckDatabaseTableExists.html[CheckDatabaseTableExists]
+Verifies whether a database schema has a definition for a table.
+This task requires a datasource. It uses the basic COUNT(*) query to detect table presence.
+If found then the number of records is reported.
+
+[source,xml]
+----
+<checkdatabasetableexists 
+  name="BUZ.CUSTOMERS" 
+  datasource="BusinessDs" 
+/>
+----
