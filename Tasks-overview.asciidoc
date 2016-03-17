@@ -1,0 +1,14 @@
+= Contents
+
+
+= Tasks
+
+== File System
+
+[cols="3*"] 
+|===
+|CheckDirectoryAccessible
+|<checkdirectoryaccessible name="/home/user" read="true" write="false" />
+|Verifies access properties of a directory in a File System.
+
+|===
